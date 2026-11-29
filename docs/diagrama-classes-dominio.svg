@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='858' viewBox='0 0 1280 858' font-family='Arial, Helvetica, sans-serif'>
+<rect width='100%' height='100%' fill='white'/>
+<polyline points='640.0,170.0 640.0,112.0' fill='none' stroke='#222' stroke-width='1.2' stroke-dasharray='6,4'/>
+<polygon points='640.0,112.0 647.5,125.0 632.5,125.0' fill='white' stroke='#222' stroke-width='1.2'/>
+<polyline points='210.0,630.0 210.0,600.0 1070.0,600.0 1070.0,630.0' fill='none' stroke='#222' stroke-width='1.2'/>
+<polyline points='640.0,630.0 640.0,566.0' fill='none' stroke='#222' stroke-width='1.2'/>
+<polygon points='640.0,566.0 647.5,579.0 632.5,579.0' fill='white' stroke='#222' stroke-width='1.2'/>
+<polyline points='360.0,262.0 440.0,262.0' fill='none' stroke='#222' stroke-width='1.2'/>
+<polygon points='360.0,262.0 369.0,268.0 378.0,262.0 369.0,256.0' fill='#222' stroke='#222' stroke-width='1.2'/>
+<text x='382.0' y='256.0' font-size='11.5' text-anchor='start' fill='#333'>1</text>
+<text x='435.0' y='256.0' font-size='11.5' text-anchor='end' fill='#333'>0..*</text>
+<text x='435.0' y='278.0' font-size='11.5' text-anchor='end' fill='#333'>itens</text>
+<polyline points='920.0,262.0 840.0,262.0' fill='none' stroke='#222' stroke-width='1.2'/>
+<polygon points='920.0,262.0 911.0,256.0 902.0,262.0 911.0,268.0' fill='white' stroke='#222' stroke-width='1.2'/>
+<text x='845.0' y='256.0' font-size='11.5' text-anchor='start' fill='#333'>0..*</text>
+<text x='845.0' y='278.0' font-size='11.5' text-anchor='start' fill='#333'>itens</text>
+<polyline points='920.0,495.0 840.0,495.0' fill='none' stroke='#222' stroke-width='1.2'/>
+<polyline points='851.0,489.0 840.0,495.0 851.0,501.0' fill='none' stroke='#222' stroke-width='1.2'/>
+<text x='845.0' y='489.0' font-size='11.5' text-anchor='start' fill='#333'>1</text>
+<text x='845.0' y='511.0' font-size='11.5' text-anchor='start' fill='#333'>item</text>
+<polyline points='190.0,410.0 190.0,450.0' fill='none' stroke='#222' stroke-width='1.2' stroke-dasharray='6,4'/>
+<polyline points='184.0,439.0 190.0,450.0 196.0,439.0' fill='none' stroke='#222' stroke-width='1.2'/>
+<text x='198.0' y='434.0' font-size='11.5' text-anchor='start' fill='#333'>«lança»</text>
+<polyline points='440.0,505.0 360.0,505.0' fill='none' stroke='#222' stroke-width='1.2' stroke-dasharray='6,4'/>
+<polyline points='371.0,499.0 360.0,505.0 371.0,511.0' fill='none' stroke='#222' stroke-width='1.2'/>
+<text x='400.0' y='499.0' font-size='11.5' text-anchor='middle' fill='#333'>«lança»</text>
+<rect x='490.0' y='20.0' width='300.0' height='92.0' fill='white' stroke='#222' stroke-width='1.2'/>
+<rect x='490.0' y='20.0' width='300.0' height='38.0' fill='#E6F3E8' stroke='#222' stroke-width='1.2'/>
+<text x='640.0' y='36.0' text-anchor='middle' font-size='11.5'>«interface»</text>
+<text x='640.0' y='52.0' text-anchor='middle' font-size='13.5' font-weight='bold'>Priorizavel</text>
+<line x1='490.0' y1='58.0' x2='790.0' y2='58.0' stroke='#222' stroke-width='1.2'/>
+<text x='497.0' y='78.0' font-size='12.5' xml:space='preserve' text-decoration='underline'>+ PRIORIDADE_MAXIMA: int = 100</text>
+<line x1='490.0' y1='82.0' x2='790.0' y2='82.0' stroke='#222' stroke-width='1.2'/>
+<text x='497.0' y='102.0' font-size='12.5' xml:space='preserve' font-style='italic'>+ calcularPrioridade(): int</text>
+<rect x='20.0' y='170.0' width='340.0' height='240.0' fill='white' stroke='#222' stroke-width='1.2'/>
+<rect x='20.0' y='170.0' width='340.0' height='26.0' fill='#EAF0F8' stroke='#222' stroke-width='1.2'/>
+<text x='190.0' y='188.0' text-anchor='middle' font-size='13.5' font-weight='bold'>Doacao</text>
+<line x1='20.0' y1='196.0' x2='360.0' y2='196.0' stroke='#222' stroke-width='1.2'/>
+<text x='27.0' y='216.0' font-size='12.5' xml:space='preserve'>- id: int</text>
+<text x='27.0' y='232.0' font-size='12.5' xml:space='preserve'>- doador: String</text>
+<text x='27.0' y='248.0' font-size='12.5' xml:space='preserve'>- dataRecebimento: LocalDate {readOnly}</text>
+<text x='27.0' y='264.0' font-size='12.5' xml:space='preserve'>- itens: List&lt;Item&gt;</text>
+<line x1='20.0' y1='268.0' x2='360.0' y2='268.0' stroke='#222' stroke-width='1.2'/>
+<text x='27.0' y='288.0' font-size='12.5' xml:space='preserve'>+ Doacao(doador, dataRecebimento)</text>
+<text x='27.0' y='304.0' font-size='12.5' xml:space='preserve'>+ Doacao(id, doador, dataRecebimento)</text>
+<text x='27.0' y='320.0' font-size='12.5' xml:space='preserve'>+ validarItem(item: Item): void</text>
+<text x='27.0' y='336.0' font-size='12.5' xml:space='preserve'>+ adicionarItem(item: Item): void</text>
+<text x='27.0' y='352.0' font-size='12.5' xml:space='preserve'>+ getItens(): List&lt;Item&gt;</text>
+<text x='27.0' y='368.0' font-size='12.5' xml:space='preserve'>+ getTotalUnidades(): int</text>
+<text x='27.0' y='384.0' font-size='12.5' xml:space='preserve'>+ setDoador(doador: String): void</text>
+<text x='27.0' y='400.0' font-size='12.5' xml:space='preserve'>+ setId(id: int): void</text>
+<rect x='440.0' y='170.0' width='400.0' height='396.0' fill='white' stroke='#222' stroke-width='1.2'/>
+<rect x='440.0' y='170.0' width='400.0' height='38.0' fill='#F1EAF8' stroke='#222' stroke-width='1.2'/>
+<text x='640.0' y='186.0' text-anchor='middle' font-size='11.5'>«abstract»</text>
+<text x='640.0' y='202.0' text-anchor='middle' font-size='13.5' font-weight='bold' font-style='italic'>Item</text>
+<line x1='440.0' y1='208.0' x2='840.0' y2='208.0' stroke='#222' stroke-width='1.2'/>
+<text x='447.0' y='228.0' font-size='12.5' xml:space='preserve' text-decoration='underline'>+ FORMATO_DATA: DateTimeFormatter</text>
+<text x='447.0' y='244.0' font-size='12.5' xml:space='preserve'>- id: int</text>
+<text x='447.0' y='260.0' font-size='12.5' xml:space='preserve'>- doacaoId: int</text>
+<text x='447.0' y='276.0' font-size='12.5' xml:space='preserve'>- descricao: String</text>
+<text x='447.0' y='292.0' font-size='12.5' xml:space='preserve'>- quantidade: int</text>
+<text x='447.0' y='308.0' font-size='12.5' xml:space='preserve'>- validade: LocalDate {readOnly}</text>
+<line x1='440.0' y1='312.0' x2='840.0' y2='312.0' stroke='#222' stroke-width='1.2'/>
+<text x='447.0' y='332.0' font-size='12.5' xml:space='preserve'># Item(descricao, quantidade, validade)</text>
+<text x='447.0' y='348.0' font-size='12.5' xml:space='preserve'># Item(id, doacaoId, descricao, quantidade, validade)</text>
+<text x='447.0' y='364.0' font-size='12.5' xml:space='preserve' font-style='italic'>+ getTipo(): String</text>
+<text x='447.0' y='380.0' font-size='12.5' xml:space='preserve'>+ estaVencido(): boolean</text>
+<text x='447.0' y='396.0' font-size='12.5' xml:space='preserve'>+ diasParaVencer(): long</text>
+<text x='447.0' y='412.0' font-size='12.5' xml:space='preserve'>+ retirar(unidades: int): void</text>
+<text x='447.0' y='428.0' font-size='12.5' xml:space='preserve'>+ isEsgotado(): boolean</text>
+<text x='447.0' y='444.0' font-size='12.5' xml:space='preserve'>+ getSituacao(): String</text>
+<text x='447.0' y='460.0' font-size='12.5' xml:space='preserve'>+ getValidadeFormatada(): String</text>
+<text x='447.0' y='476.0' font-size='12.5' xml:space='preserve'>+ setDescricao(descricao: String): void</text>
+<text x='447.0' y='492.0' font-size='12.5' xml:space='preserve'>+ setQuantidade(quantidade: int): void</text>
+<text x='447.0' y='508.0' font-size='12.5' xml:space='preserve'>+ setId(id: int): void</text>
+<text x='447.0' y='524.0' font-size='12.5' xml:space='preserve'>+ setDoacaoId(doacaoId: int): void</text>
+<text x='447.0' y='540.0' font-size='12.5' xml:space='preserve'>+ getValidade(): LocalDate</text>
+<text x='447.0' y='556.0' font-size='12.5' xml:space='preserve'>+ getId(), getDoacaoId(), getDescricao(), getQuantidade()</text>
+<rect x='920.0' y='170.0' width='340.0' height='256.0' fill='white' stroke='#222' stroke-width='1.2'/>
+<rect x='920.0' y='170.0' width='340.0' height='26.0' fill='#EAF0F8' stroke='#222' stroke-width='1.2'/>
+<text x='1090.0' y='188.0' text-anchor='middle' font-size='13.5' font-weight='bold'>FilaDistribuicao</text>
+<line x1='920.0' y1='196.0' x2='1260.0' y2='196.0' stroke='#222' stroke-width='1.2'/>
+<text x='927.0' y='216.0' font-size='12.5' xml:space='preserve' text-decoration='underline'>+ LIMITE_URGENTE: int = 70</text>
+<text x='927.0' y='232.0' font-size='12.5' xml:space='preserve'>- itens: List&lt;Item&gt;</text>
+<text x='927.0' y='248.0' font-size='12.5' xml:space='preserve'>- totalUnidades: int</text>
+<text x='927.0' y='264.0' font-size='12.5' xml:space='preserve'>- vencidos: int</text>
+<text x='927.0' y='280.0' font-size='12.5' xml:space='preserve'>- urgentes: int</text>
+<text x='927.0' y='296.0' font-size='12.5' xml:space='preserve'>- unidadesPorTipo: Map&lt;String, Integer&gt;</text>
+<line x1='920.0' y1='300.0' x2='1260.0' y2='300.0' stroke='#222' stroke-width='1.2'/>
+<text x='927.0' y='320.0' font-size='12.5' xml:space='preserve'>+ FilaDistribuicao(itens: List&lt;Item&gt;)</text>
+<text x='927.0' y='336.0' font-size='12.5' xml:space='preserve'>- calcularResumo(): void</text>
+<text x='927.0' y='352.0' font-size='12.5' xml:space='preserve'>+ getOrdenada(): List&lt;Item&gt;</text>
+<text x='927.0' y='368.0' font-size='12.5' xml:space='preserve'>+ getTotalUnidades(): int</text>
+<text x='927.0' y='384.0' font-size='12.5' xml:space='preserve'>+ getVencidos(): int</text>
+<text x='927.0' y='400.0' font-size='12.5' xml:space='preserve'>+ getUrgentes(): int</text>
+<text x='927.0' y='416.0' font-size='12.5' xml:space='preserve'>+ getUnidadesPorTipo(): Map&lt;String, Integer&gt;</text>
+<rect x='20.0' y='450.0' width='340.0' height='92.0' fill='white' stroke='#222' stroke-width='1.2'/>
+<rect x='20.0' y='450.0' width='340.0' height='38.0' fill='#FBEAEA' stroke='#222' stroke-width='1.2'/>
+<text x='190.0' y='466.0' text-anchor='middle' font-size='11.5'>«exception»</text>
+<text x='190.0' y='482.0' text-anchor='middle' font-size='13.5' font-weight='bold'>DoacaoInvalidaException</text>
+<line x1='20.0' y1='488.0' x2='360.0' y2='488.0' stroke='#222' stroke-width='1.2'/>
+<text x='27.0' y='508.0' font-size='12.5' xml:space='preserve' font-style='italic' fill='#555'>{estende java.lang.Exception}</text>
+<line x1='20.0' y1='512.0' x2='360.0' y2='512.0' stroke='#222' stroke-width='1.2'/>
+<text x='27.0' y='532.0' font-size='12.5' xml:space='preserve'>+ DoacaoInvalidaException(mensagem: String)</text>
+<rect x='920.0' y='448.0' width='340.0' height='100.0' fill='white' stroke='#222' stroke-width='1.2'/>
+<rect x='920.0' y='448.0' width='340.0' height='38.0' fill='#FFF3DC' stroke='#222' stroke-width='1.2'/>
+<text x='1090.0' y='464.0' text-anchor='middle' font-size='11.5'>«record»</text>
+<text x='1090.0' y='480.0' text-anchor='middle' font-size='13.5' font-weight='bold'>LinhaEstoque</text>
+<line x1='920.0' y1='486.0' x2='1260.0' y2='486.0' stroke='#222' stroke-width='1.2'/>
+<text x='927.0' y='506.0' font-size='12.5' xml:space='preserve'>+ item: Item</text>
+<text x='927.0' y='522.0' font-size='12.5' xml:space='preserve'>+ doador: String</text>
+<text x='927.0' y='538.0' font-size='12.5' xml:space='preserve'>+ dataRecebimento: LocalDate</text>
+<rect x='20.0' y='630.0' width='380.0' height='208.0' fill='white' stroke='#222' stroke-width='1.2'/>
+<rect x='20.0' y='630.0' width='380.0' height='26.0' fill='#EAF0F8' stroke='#222' stroke-width='1.2'/>
+<text x='210.0' y='648.0' text-anchor='middle' font-size='13.5' font-weight='bold'>Perecivel</text>
+<line x1='20.0' y1='656.0' x2='400.0' y2='656.0' stroke='#222' stroke-width='1.2'/>
+<text x='27.0' y='676.0' font-size='12.5' xml:space='preserve' text-decoration='underline'>+ TIPO: String = &quot;PERECIVEL&quot;</text>
+<text x='27.0' y='692.0' font-size='12.5' xml:space='preserve'>- refrigerado: boolean {readOnly}</text>
+<line x1='20.0' y1='696.0' x2='400.0' y2='696.0' stroke='#222' stroke-width='1.2'/>
+<text x='27.0' y='716.0' font-size='12.5' xml:space='preserve'>+ Perecivel(descricao, quantidade, validade, refrigerado)</text>
+<text x='27.0' y='732.0' font-size='12.5' xml:space='preserve'>+ Perecivel(id, doacaoId, descricao, quantidade,</text>
+<text x='27.0' y='748.0' font-size='12.5' xml:space='preserve'>        validade, refrigerado)</text>
+<text x='27.0' y='764.0' font-size='12.5' xml:space='preserve' text-decoration='underline'>- exigirValidade(validade: LocalDate): LocalDate</text>
+<text x='27.0' y='780.0' font-size='12.5' xml:space='preserve'>+ calcularPrioridade(): int</text>
+<text x='27.0' y='796.0' font-size='12.5' xml:space='preserve'>+ getTipo(): String</text>
+<text x='27.0' y='812.0' font-size='12.5' xml:space='preserve'>+ isRefrigerado(): boolean</text>
+<text x='27.0' y='828.0' font-size='12.5' xml:space='preserve'>+ toString(): String</text>
+<rect x='450.0' y='630.0' width='380.0' height='144.0' fill='white' stroke='#222' stroke-width='1.2'/>
+<rect x='450.0' y='630.0' width='380.0' height='26.0' fill='#EAF0F8' stroke='#222' stroke-width='1.2'/>
+<text x='640.0' y='648.0' text-anchor='middle' font-size='13.5' font-weight='bold'>NaoPerecivel</text>
+<line x1='450.0' y1='656.0' x2='830.0' y2='656.0' stroke='#222' stroke-width='1.2'/>
+<text x='457.0' y='676.0' font-size='12.5' xml:space='preserve' text-decoration='underline'>+ TIPO: String = &quot;NAO_PERECIVEL&quot;</text>
+<line x1='450.0' y1='680.0' x2='830.0' y2='680.0' stroke='#222' stroke-width='1.2'/>
+<text x='457.0' y='700.0' font-size='12.5' xml:space='preserve'>+ NaoPerecivel(descricao, quantidade, validade)</text>
+<text x='457.0' y='716.0' font-size='12.5' xml:space='preserve'>+ NaoPerecivel(id, doacaoId, descricao, quantidade, validade)</text>
+<text x='457.0' y='732.0' font-size='12.5' xml:space='preserve' text-decoration='underline'>- exigirValidade(validade: LocalDate): LocalDate</text>
+<text x='457.0' y='748.0' font-size='12.5' xml:space='preserve'>+ calcularPrioridade(): int</text>
+<text x='457.0' y='764.0' font-size='12.5' xml:space='preserve'>+ getTipo(): String</text>
+<rect x='880.0' y='630.0' width='380.0' height='128.0' fill='white' stroke='#222' stroke-width='1.2'/>
+<rect x='880.0' y='630.0' width='380.0' height='26.0' fill='#EAF0F8' stroke='#222' stroke-width='1.2'/>
+<text x='1070.0' y='648.0' text-anchor='middle' font-size='13.5' font-weight='bold'>Higiene</text>
+<line x1='880.0' y1='656.0' x2='1260.0' y2='656.0' stroke='#222' stroke-width='1.2'/>
+<text x='887.0' y='676.0' font-size='12.5' xml:space='preserve' text-decoration='underline'>+ TIPO: String = &quot;HIGIENE&quot;</text>
+<line x1='880.0' y1='680.0' x2='1260.0' y2='680.0' stroke='#222' stroke-width='1.2'/>
+<text x='887.0' y='700.0' font-size='12.5' xml:space='preserve'>+ Higiene(descricao, quantidade)</text>
+<text x='887.0' y='716.0' font-size='12.5' xml:space='preserve'>+ Higiene(id, doacaoId, descricao, quantidade)</text>
+<text x='887.0' y='732.0' font-size='12.5' xml:space='preserve'>+ calcularPrioridade(): int</text>
+<text x='887.0' y='748.0' font-size='12.5' xml:space='preserve'>+ getTipo(): String</text>
+</svg>
