@@ -47,7 +47,7 @@ public class PainelInicio extends JPanel implements Recarregavel {
 
     private final Cartao cartaoDoacoes = new Cartao("DOAÇÕES RECEBIDAS", "cadastradas no sistema",
             new Color(0x1565C0), new Color(0x42A5F5), Icone.Tipo.DOACOES);
-    private final Cartao cartaoUnidades = new Cartao("EM ESTOQUE", "unidades somando todos os itens",
+    private final Cartao cartaoUnidades = new Cartao("EM ESTOQUE", "unidades guardadas",
             new Color(0x1B5E20), new Color(0x43A047), Icone.Tipo.CAIXA);
     private final Cartao cartaoUrgentes = new Cartao("DISTRIBUIR JÁ", "prioridade ≥ " + FilaDistribuicao.LIMITE_URGENTE,
             new Color(0xE65100), new Color(0xFFA726), Icone.Tipo.ALERTA);
