@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Banco de Alimentos: um sistema orientado a objetos para controle de doações</title>
+<style>
+  @page { size: A4; margin: 3.5cm 3cm 2.5cm 3cm; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.25; color: #000; margin: 0; }
+  h1 { font-size: 16pt; font-weight: bold; text-align: center; margin: 0 0 12pt; }
+  .autores { text-align: center; font-weight: bold; margin: 0; }
+  .afiliacao { text-align: center; margin: 4pt 0 0; }
+  .email { text-align: center; font-family: "Courier New", monospace; font-size: 10pt; margin: 4pt 0 18pt; }
+  .resumo { font-style: italic; text-align: justify; margin: 0 0.8cm 6pt; }
+  .resumo b { font-style: normal; }
+  .chaves { margin: 0 0.8cm 18pt; text-align: justify; }
+  h2 { font-size: 13pt; font-weight: bold; margin: 14pt 0 6pt; page-break-after: avoid; }
+  h3 { font-size: 12pt; font-weight: bold; margin: 10pt 0 4pt; page-break-after: avoid; }
+  p { text-align: justify; text-indent: 1.27cm; margin: 0 0 6pt; }
+  p.sem { text-indent: 0; }
+  ul, ol { margin: 0 0 6pt 0; padding-left: 1.27cm; text-align: justify; }
+  li { margin-bottom: 3pt; }
+  code { font-family: "Courier New", monospace; font-size: 10.5pt; }
+  figure { margin: 10pt 0; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; border: 0.5pt solid #999; }
+  figcaption { font-size: 10pt; font-weight: bold; margin-top: 4pt; text-align: center; }
+  table { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 6pt 0 4pt; page-break-inside: avoid; }
+  th, td { border: 0.5pt solid #000; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #eee; }
+  .legenda-tabela { font-size: 10pt; font-weight: bold; text-align: center; margin: 10pt 0 2pt; }
+  .referencias p { text-indent: -0.8cm; padding-left: 0.8cm; text-align: left; }
+  .preencher { background: #fff176; }
+  .quebra { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<h1>Banco de Alimentos: um sistema orientado a objetos para controle de doações e distribuição de alimentos</h1>
+
+<p class="autores">Calebe Ferreira</p>
+<p class="afiliacao">Análise e Desenvolvimento de Sistemas – Centro Universitário Euroamericano (Unieuro)<br>Brasília – DF – Brasil</p>
+<p class="email">calebe093080@unieuro.com.br</p>
+
+<p class="resumo"><b>Resumo.</b> Este artigo apresenta o Banco de Alimentos, um sistema desktop desenvolvido em Java para apoiar organizações que recebem doações de alimentos. O sistema registra doações e seus itens em um banco de dados PostgreSQL e monta automaticamente uma fila de distribuição em que cada tipo de item calcula a própria prioridade a partir da data de validade. O trabalho aplica encapsulamento, herança, polimorfismo, classe abstrata, interface, composição e exceção personalizada, além de acesso a dados com o padrão DAO, consultas com junção e transações. Os resultados mostram que a orientação a objetos permitiu concentrar as regras de negócio no modelo e manter a interface livre de SQL.</p>
+
+<p class="chaves"><b>Palavras-chave:</b> programação orientada a objetos; Java; Swing; JDBC; banco de alimentos.</p>
+
+<h2>1. Introdução</h2>
+
+<p>O desperdício de alimentos é um problema reconhecido em escala mundial. Segundo a Organização das Nações Unidas para a Alimentação e a Agricultura, uma parcela relevante dos alimentos produzidos se perde ao longo da cadeia de abastecimento, o que tem impacto econômico, social e ambiental [FAO 2019]. Bancos de alimentos e organizações não governamentais atuam justamente no ponto final dessa cadeia: recebem produtos doados por supermercados, padarias e pessoas físicas e os repassam a famílias em situação de vulnerabilidade.</p>
+
+<p>Na prática, muitas dessas organizações controlam as doações em papel ou em planilhas. Sem uma visão clara do que vence primeiro, alimentos perecíveis podem estragar no estoque enquanto produtos duráveis são entregues antes. O problema, portanto, não é apenas registrar o que entra, mas decidir a ordem de saída.</p>
+
+<p>Este trabalho, desenvolvido como Projeto Integrador da disciplina de Programação Orientada a Objetos, propõe o sistema Banco de Alimentos. Seus usuários são os voluntários e a coordenação da organização, que precisam cadastrar doações, consultar o estoque e saber o que distribuir em cada dia. O objetivo é oferecer uma aplicação simples, com interface gráfica e persistência em banco relacional, que calcule automaticamente uma fila de distribuição seguindo a regra “o que vence primeiro, sai primeiro”. O artigo descreve os conceitos utilizados (Seção 2), a modelagem e a implementação (Seção 3), os resultados obtidos (Seção 4) e as conclusões (Seção 5).</p>
+
+<h2>2. Fundamentação Teórica</h2>
+
+<p>A programação orientada a objetos organiza o software em classes que reúnem dados e comportamento. O <b>encapsulamento</b> protege o estado interno de um objeto: os atributos ficam privados e só podem ser alterados por métodos que validam a entrada, o que impede a existência de objetos inválidos [Deitel e Deitel 2017]. A <b>herança</b> permite que uma subclasse reaproveite a estrutura de uma superclasse quando há uma relação do tipo “é um”, e o <b>polimorfismo</b> permite que uma mesma chamada de método execute comportamentos diferentes conforme o tipo real do objeto, decidido em tempo de execução.</p>
+
+<p>Uma <b>classe abstrata</b> representa um conceito que não deve ser instanciado diretamente e pode declarar métodos abstratos, que obrigam as subclasses a fornecer uma implementação. Uma <b>interface</b> define um contrato que diferentes classes podem cumprir. A <b>composição</b> expressa uma relação “tem um” ou “faz parte de”, em que um objeto é formado por outros. Gamma et al. [2000] recomendam favorecer a composição e a programação voltada a interfaces para obter sistemas mais flexíveis. As <b>exceções personalizadas</b>, por sua vez, permitem sinalizar a violação de uma regra de negócio com um tipo próprio e uma mensagem compreensível.</p>
+
+<p>Para a persistência, foi utilizado um banco de dados relacional, no qual os dados são organizados em tabelas relacionadas por chaves estrangeiras [Elmasri e Navathe 2018]. O acesso é feito pela API JDBC do Java, com a classe <code>PreparedStatement</code>, que separa o comando SQL dos valores informados pelo usuário e evita a injeção de SQL [Oracle 2024]. O padrão <b>DAO</b> (<i>Data Access Object</i>) isola esse acesso em classes próprias, de modo que a interface gráfica não contenha SQL. Por fim, uma <b>transação</b> agrupa vários comandos em uma unidade: ou todos são confirmados (<i>commit</i>), ou todos são desfeitos (<i>rollback</i>) [PostgreSQL 2024].</p>
+
+<h2>3. Desenvolvimento</h2>
+
+<p>O sistema foi implementado em Java 17, com interface gráfica em Swing, tema visual FlatLaf [FormDev 2024] e banco de dados PostgreSQL hospedado no serviço Neon, com uma cópia local para contingência. O projeto é gerenciado pelo Maven e o código-fonte está disponível em <code>github.com/SpellmanKing/Projeto_POO</code>. O código foi dividido em cinco pacotes: <code>model</code> (regras de negócio), <code>dao</code> (acesso a dados), <code>view</code> (telas), <code>exception</code> (exceções) e <code>app</code> (ponto de entrada).</p>
+
+<h3>3.1. Modelo de domínio</h3>
+
+<p>A Figura 1 apresenta o diagrama de classes do domínio. A classe abstrata <code>Item</code> reúne os dados comuns a todo produto doado: descrição, quantidade e validade. Ela implementa a interface <code>Priorizavel</code>, cujo contrato é o método <code>calcularPrioridade()</code>, que devolve um valor de 0 a 100. As subclasses <code>Perecivel</code>, <code>NaoPerecivel</code> e <code>Higiene</code> herdam de <code>Item</code> e implementam esse cálculo de formas diferentes: um perecível perde cinco pontos por dia que falta para vencer e ganha dez pontos se for refrigerado; um não perecível perde um ponto por semana; um item de higiene tem prioridade fixa e baixa; qualquer item vencido recebe prioridade zero.</p>
+
+<figure>
+<img src="../diagrama-classes-dominio.png" alt="Diagrama de classes do domínio" style="width:15cm;">
+<figcaption>Figura 1. Diagrama de classes do domínio</figcaption>
+</figure>
+
+<p>A classe <code>Doacao</code> possui uma lista de itens, relação de composição: um item não existe fora de uma doação. É nela que fica a principal regra de negócio. O método <code>validarItem()</code> recusa qualquer item que já estava vencido na data de recebimento da doação, lançando a exceção personalizada <code>DoacaoInvalidaException</code>. Os construtores e os métodos de alteração também validam os dados, por exemplo, exigindo quantidade entre 1 e 10.000 e doador preenchido. Atributos como a validade do item e a data de recebimento da doação não possuem método de alteração, pois representam fatos que não mudam depois de registrados. A classe <code>FilaDistribuicao</code> percorre uma <code>List&lt;Item&gt;</code> chamando <code>calcularPrioridade()</code> em cada elemento; o Java executa a versão da subclasse real de cada objeto, sem nenhum teste de tipo.</p>
+
+<h3>3.2. Banco de dados e acesso a dados</h3>
+
+<p>O banco possui duas tabelas, apresentadas na Figura 2: <code>doacao</code> e <code>item</code>, relacionadas pela chave estrangeira <code>item.doacao_id</code> com exclusão em cascata. Restrições do tipo <code>CHECK</code> garantem que o tipo do item seja válido e que a quantidade seja positiva, e um índice único impede que o mesmo produto apareça duas vezes na mesma doação.</p>
+
+<figure>
+<img src="../modelo-banco.png" alt="Modelo do banco de dados" style="width:14cm;">
+<figcaption>Figura 2. Modelo do banco de dados</figcaption>
+</figure>
+
+<p>Todo o SQL fica nas classes <code>DoacaoDAO</code> e <code>ItemDAO</code>, que implementam a interface genérica <code>Dao&lt;T&gt;</code> com as operações de salvar, atualizar, excluir e listar. A classe <code>Conexao</code> lê o endereço, o usuário e a senha de um arquivo de configuração mantido fora do controle de versão. A gravação de uma doação com seus itens é feita em uma única transação: o método <code>DoacaoDAO.salvar()</code> desativa a confirmação automática, insere a doação, insere cada item na mesma conexão e só então confirma; se qualquer inserção falhar, a operação inteira é desfeita. A consulta de estoque usa uma junção entre as duas tabelas para exibir cada item com o nome do doador, e uma consulta com agrupamento produz o ranking dos maiores doadores. Erros do banco são convertidos na exceção <code>PersistenciaException</code>, com mensagens que o usuário consegue entender.</p>
+
+<h3>3.3. Interface gráfica</h3>
+
+<p>A janela principal possui um menu lateral e quatro páginas. O Painel geral mostra indicadores, um gráfico do estoque por tipo e os itens que vencem em até três dias. A página Doações permite cadastrar uma doação com vários itens, alterar o doador e excluir. A página Estoque lista e altera os itens. A Fila de distribuição mostra os itens em ordem de prioridade e permite registrar entregas e descartar vencidos. Todas as páginas implementam a interface <code>Recarregavel</code>, o que permite à janela principal atualizar a página visível sem conhecer seu tipo concreto. Componentes visuais como ícones e células de tabela foram desenhados com <code>Graphics2D</code>, implementando as interfaces <code>Icon</code> e <code>TableCellRenderer</code> do próprio Swing. A Figura 3 mostra a organização dessas camadas.</p>
+
+<figure>
+<img src="../diagrama-classes-camadas.png" alt="Diagrama de classes das camadas" style="width:15cm;">
+<figcaption>Figura 3. Diagrama de classes das camadas de apresentação e de acesso a dados</figcaption>
+</figure>
+
+<h3>3.4. Conceitos de orientação a objetos aplicados</h3>
+
+<p>A Tabela 1 resume onde cada conceito foi aplicado no código e a justificativa da escolha.</p>
+
+<p class="legenda-tabela">Tabela 1. Conceitos de orientação a objetos aplicados no projeto</p>
+<table>
+<tr><th style="width:19%;">Conceito</th><th style="width:31%;">Classe</th><th>Justificativa</th></tr>
+<tr><td>Encapsulamento</td><td><code>Item</code>, <code>Doacao</code></td><td>Atributos privados; <code>setDescricao</code> e <code>setQuantidade</code> validam a entrada; a validade não tem método de alteração para que ninguém a modifique depois do cadastro.</td></tr>
+<tr><td>Herança</td><td><code>Perecivel</code>, <code>NaoPerecivel</code>, <code>Higiene</code> → <code>Item</code></td><td>Todo produto doado “é um” item; as subclasses reaproveitam dados e validações com <code>super(...)</code>.</td></tr>
+<tr><td>Polimorfismo</td><td><code>calcularPrioridade()</code> em <code>FilaDistribuicao</code></td><td>Cada tipo calcula a prioridade do seu jeito com <code>@Override</code>; a fila trata todos como <code>Item</code>, sem testar o tipo.</td></tr>
+<tr><td>Classe abstrata</td><td><code>Item</code></td><td>Não existe um “item genérico”; o método abstrato <code>getTipo()</code> obriga cada subclasse a se identificar.</td></tr>
+<tr><td>Interface</td><td><code>Priorizavel</code>, <code>Dao&lt;T&gt;</code>, <code>Recarregavel</code></td><td>Contratos cumpridos por várias classes: tudo que entra na fila, todo DAO e toda página da tela.</td></tr>
+<tr><td>Composição</td><td><code>Doacao</code> possui <code>List&lt;Item&gt;</code></td><td>O item faz parte de uma doação e não existe sem ela; no banco, a exclusão em cascata reflete essa relação.</td></tr>
+<tr><td>Exceção personalizada</td><td><code>DoacaoInvalidaException</code></td><td>Lançada no modelo quando uma regra é violada e exibida na tela com uma mensagem clara ao usuário.</td></tr>
+</table>
+
+<h2>4. Resultados</h2>
+
+<p>O sistema cumpre as operações de inserir, listar, alterar e excluir doações e itens pela interface gráfica, com os dados preservados no banco após fechar e reabrir a aplicação. A Figura 4 mostra o Painel geral em funcionamento, com os indicadores e o gráfico calculados a partir dos dados de exemplo.</p>
+
+<figure>
+<img src="../telas/inicio.png" alt="Painel geral do sistema" style="width:14.5cm;">
+<figcaption>Figura 4. Painel geral do sistema</figcaption>
+</figure>
+
+<p>Para verificar as regras e a persistência, foi elaborado um roteiro de testes automatizado executado contra um banco PostgreSQL local, com 31 verificações. Todas foram aprovadas, incluindo: a recusa de dados inválidos pelos construtores; a recusa de um item vencido na chegada; os valores de prioridade de cada tipo; as operações de inserção, consulta, alteração e exclusão; a consulta com junção; a exclusão em cascata; a regra de distribuição, que impede entregar mais unidades do que existem ou entregar itens vencidos; e a transação. Neste último caso, uma doação contendo o mesmo produto duas vezes foi recusada pelo banco na segunda inserção, e a verificação confirmou que a primeira inserção também foi desfeita.</p>
+
+<p>A Figura 5 mostra a fila de distribuição gerada pelo polimorfismo: o iogurte refrigerado que vence em dois dias aparece no topo com prioridade máxima, os não perecíveis ficam no meio, o item de higiene vem em seguida e o queijo vencido aparece por último, sinalizado para descarte.</p>
+
+<figure>
+<img src="../telas/fila.png" alt="Fila de distribuição" style="width:14.5cm;">
+<figcaption>Figura 5. Fila de distribuição ordenada por prioridade</figcaption>
+</figure>
+
+<h2>5. Conclusão</h2>
+
+<p>O trabalho atingiu o objetivo de construir um sistema funcional para o controle de doações de alimentos, com interface gráfica, persistência em banco relacional e uma fila de distribuição calculada automaticamente. A principal decisão de projeto foi deixar o cálculo da prioridade em cada subclasse de <code>Item</code>, em vez de concentrá-lo em uma sequência de testes na tela. Com isso, incluir um novo tipo de produto exige apenas uma nova subclasse, sem alterações na fila, na interface ou no banco. Da mesma forma, manter as regras no modelo e o SQL nos DAOs tornou cada parte do código mais fácil de entender e de testar.</p>
+
+<p>Como limitações, o sistema não possui controle de usuários nem registro histórico das entregas realizadas. Como trabalhos futuros, propõe-se cadastrar as famílias atendidas e registrar cada entrega, o que permitiria gerar relatórios de impacto, além de emitir alertas automáticos de itens próximos do vencimento.</p>
+
+<h2>Declaração de uso de Inteligência Artificial</h2>
+
+<p>Durante o desenvolvimento foi utilizada a ferramenta de inteligência artificial <b>Claude</b> (Anthropic), por meio do assistente de programação Claude Code. A ferramenta foi usada como apoio na geração da estrutura inicial e de grande parte do código-fonte, na elaboração dos diagramas, dos slides e do rascunho deste artigo, e na criação do roteiro de testes.</p>
+
+<p>As decisões do projeto foram do autor: a escolha do tema, do banco de dados e do escopo, a definição das funcionalidades e os pedidos de alteração ao longo do desenvolvimento, como a inclusão do painel geral, da distribuição e do descarte de itens, a reformulação visual da interface e a organização do repositório. As respostas da ferramenta foram revisadas da seguinte forma: (i) o sistema foi executado e cada tela foi conferida com os dados do banco; (ii) o roteiro de 31 testes automatizados foi executado contra um banco PostgreSQL local, e todos foram aprovados; (iii) os diagramas foram regenerados a cada mudança no código e conferidos contra as classes entregues; (iv) os dados técnicos citados neste artigo, como regras, consultas e resultados, foram comparados com o código-fonte; e (v) o autor estudou as classes principais (<code>Item</code>, <code>Doacao</code>, <code>FilaDistribuicao</code> e <code>DoacaoDAO</code>) e o caminho do botão “Salvar” até o comando <code>INSERT</code>, para poder localizar e explicar cada trecho na apresentação.</p>
+
+<h2 class="sem">Referências</h2>
+<div class="referencias">
+<p>Deitel, P. e Deitel, H. (2017). <i>Java: como programar</i>. 10. ed. São Paulo: Pearson.</p>
+<p>Elmasri, R. e Navathe, S. B. (2018). <i>Sistemas de banco de dados</i>. 7. ed. São Paulo: Pearson.</p>
+<p>FAO (2019). <i>The State of Food and Agriculture 2019: moving forward on food loss and waste reduction</i>. Roma: Food and Agriculture Organization of the United Nations.</p>
+<p>FormDev (2024). FlatLaf – Flat Look and Feel. Disponível em: https://www.formdev.com/flatlaf/. Acesso em: 1 dez. 2026.</p>
+<p>Gamma, E., Helm, R., Johnson, R. e Vlissides, J. (2000). <i>Padrões de projeto: soluções reutilizáveis de software orientado a objetos</i>. Porto Alegre: Bookman.</p>
+<p>Oracle (2024). The Java Tutorials: JDBC Database Access. Disponível em: https://docs.oracle.com/javase/tutorial/jdbc/. Acesso em: 1 dez. 2026.</p>
+<p>PostgreSQL (2024). PostgreSQL Documentation: Transactions. Disponível em: https://www.postgresql.org/docs/current/tutorial-transactions.html. Acesso em: 1 dez. 2026.</p>
+</div>
+
+</body>
+</html>
